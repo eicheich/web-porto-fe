@@ -262,6 +262,48 @@ const SOFTWARE_DETAILS = {
       },
     ],
   },
+  roadasafe: {
+    index: '08',
+    category: 'AI & Web-GIS · YOLO11, FastAPI & PostGIS',
+    title: 'ROADASAFE',
+    summary:
+      'An AI and geospatial road infrastructure monitoring platform combining YOLO11 Instance Segmentation, an iOS mobile app, FastAPI, and PostgreSQL/PostGIS.',
+    type: 'web',
+    image: '/roadsense.jpg',
+    video: '/roadsense-demo.mp4',
+    imageAlt: 'ROADASAFE — YOLO11 pothole detection and Web-GIS monitoring dashboard',
+    displayUrl: 'canva.link/bpx8zshbb89aemf',
+    liveUrl: 'https://canva.link/bpx8zshbb89aemf',
+    liveLabel: 'View Project Demo',
+    repoLinks: [
+      { label: 'Backend Repo', url: 'https://github.com/eicheich/be-roadasafe-v1' },
+      { label: 'iOS Repo', url: 'https://github.com/eicheich/roadasafe-ios' },
+    ],
+    specs: [
+      { label: 'Vision', value: 'YOLO11 Segmentation' },
+      { label: 'Backend', value: 'FastAPI · PostGIS' },
+      { label: 'Client', value: 'iOS · Web-GIS' },
+    ],
+    whyTitle: 'Detecting road damage as simply as opening a smartphone camera.',
+    whyBody:
+      'Building an AI-powered application goes far beyond training a model—integrating it into a functional system, managing geospatial data, and making predictions actionable in real-world scenarios are equally critical.',
+    role: 'Contributed to computer vision model development (YOLO11 Instance Segmentation), backend API engineering with FastAPI & PostgreSQL/PostGIS, and integration across the AI model, backend services, and iOS app.',
+    stack: ['Python', 'YOLO11', 'FastAPI', 'PostgreSQL', 'PostGIS', 'iOS'],
+    features: [
+      {
+        title: 'YOLO11 Instance Segmentation & Mobile Capture',
+        desc: 'Detects potholes in real time through the iOS mobile camera with bounding/segmentation masks and confidence scoring.',
+      },
+      {
+        title: 'GPS-Tagged Geospatial Reporting',
+        desc: 'Records location-based road damage reports with sensor telemetry stored in PostgreSQL and PostGIS via FastAPI.',
+      },
+      {
+        title: 'Interactive Map & Verification Dashboard',
+        desc: 'Visualizes reported damage on an interactive Web-GIS map to support verification, priority scoring, and monitoring.',
+      },
+    ],
+  },
 };
 
 export default function SoftwareDetailPage({ projectId = 'unravel', onBackToProjects }) {
@@ -282,7 +324,7 @@ export default function SoftwareDetailPage({ projectId = 'unravel', onBackToProj
         </Button>
 
         <span className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-          Case Study · {project.index} / 07
+          Case Study · {project.index} / 08
         </span>
       </div>
 
@@ -340,6 +382,21 @@ export default function SoftwareDetailPage({ projectId = 'unravel', onBackToProj
                 <ArrowUpRight size={14} aria-hidden="true" />
               </Button>
             )}
+
+            {project.repoLinks?.map((repo) => (
+              <Button
+                key={repo.url}
+                as="a"
+                variant="secondary"
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto justify-center min-h-[44px]"
+              >
+                <span>{repo.label}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Button>
+            ))}
           </div>
         </div>
 
@@ -365,11 +422,24 @@ export default function SoftwareDetailPage({ projectId = 'unravel', onBackToProj
                   )}
                 </div>
                 <div className="bg-[#F1F5F9]">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    className="w-full h-auto block"
-                  />
+                  {project.video ? (
+                    <video
+                      src={project.video}
+                      poster={project.image}
+                      controls
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-auto block"
+                    />
+                  ) : (
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      className="w-full h-auto block"
+                    />
+                  )}
                 </div>
               </>
             ) : (

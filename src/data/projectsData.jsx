@@ -256,4 +256,24 @@ export const softwareProjectsData = [
       </div>
     ),
   },
+  {
+    id: 'roadasafe',
+    category: 'AI & Web-GIS · YOLO11, FastAPI & PostGIS',
+    title: 'ROADASAFE',
+    description: 'Detects potholes using YOLO11 Instance Segmentation via iOS camera, logs GPS-tagged reports with FastAPI & PostGIS, and monitors damage on an interactive map.',
+    ctaLabel: 'View case study',
+    stageBg: '#E2E8F0',
+    preview: (
+      <div className="w-full bg-white border border-[#CBD5E1] overflow-hidden">
+        <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] text-[8px] font-mono px-2 py-0.5 truncate">
+          github.com/eicheich/be-roadasafe-v1
+        </div>
+        <img
+          src="/roadsense.jpg"
+          alt="ROADASAFE YOLO11 pothole detection and Web-GIS dashboard preview"
+          className="w-full h-auto block"
+        />
+      </div>
+    ),
+  },
 ];

@@ -9,7 +9,7 @@ export default function SoftwareProjects({ onSelectStory }) {
 
   const featuredProject =
     softwareProjectsData.find((p) => p.id === 'hijaukita') || softwareProjectsData[0];
-  const secondaryIds = ['tasku', 'unravel'];
+  const secondaryIds = ['tasku', 'roadasafe'];
   const secondaryProjects = secondaryIds
     .map((id) => softwareProjectsData.find((p) => p.id === id))
     .filter(Boolean);
