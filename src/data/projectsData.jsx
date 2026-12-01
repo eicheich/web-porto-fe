@@ -276,4 +276,24 @@ export const softwareProjectsData = [
       </div>
     ),
   },
+  {
+    id: 'check-my-citation',
+    category: 'AI & NLP · FastAPI, Vue.js 3 & Crossref/OpenAlex',
+    title: 'Check My Citation (CMC)',
+    description: 'Intelligent academic citation verification system that detects fabricated references, metadata mismatches, and AI citation hallucinations via Crossref & OpenAlex.',
+    ctaLabel: 'View case study',
+    stageBg: '#0B1120',
+    preview: (
+      <div className="w-full bg-white border border-[#CBD5E1] overflow-hidden">
+        <div className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[#475569] text-[8px] font-mono px-2 py-0.5 truncate">
+          checkmycitation.houselab.my.id
+        </div>
+        <img
+          src="/check-my-citation.png"
+          alt="Check My Citation academic reference verification web app preview"
+          className="w-full h-auto block"
+        />
+      </div>
+    ),
+  },
 ];

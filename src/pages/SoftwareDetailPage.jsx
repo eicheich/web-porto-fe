@@ -304,6 +304,46 @@ const SOFTWARE_DETAILS = {
       },
     ],
   },
+  'check-my-citation': {
+    index: '09',
+    category: 'AI & NLP · FastAPI, Vue.js 3 & Crossref/OpenAlex',
+    title: 'Check My Citation (CMC)',
+    summary:
+      'An intelligent web application for verifying academic references, identifying fabricated citations, and detecting metadata mismatches from Generative AI outputs.',
+    type: 'web',
+    image: '/check-my-citation.png',
+    imageAlt: 'Check My Citation — Academic citation verification platform interface',
+    displayUrl: 'checkmycitation.houselab.my.id',
+    liveUrl: 'http://checkmycitation.houselab.my.id/',
+    liveLabel: 'Open Live Website',
+    repoLinks: [
+      { label: 'Backend Source Code', url: 'https://github.com/eicheich/CMC-BE' },
+    ],
+    specs: [
+      { label: 'Backend & ML', value: 'FastAPI · Python' },
+      { label: 'Data & Cache', value: 'PostgreSQL · Redis' },
+      { label: 'Sources', value: 'Crossref · OpenAlex' },
+    ],
+    whyTitle: 'Stopping AI citation hallucinations before they reach academic papers.',
+    whyBody:
+      'Generative AI tools can produce convincing-looking references that do not exist or contain mismatched authors, titles, years, or DOIs. Check My Citation automates reference verification against Crossref and OpenAlex using fuzzy matching, author identity resolution, and ML-backed scoring.',
+    role: 'Served as Backend & Machine Learning Developer: architected the FastAPI REST APIs, integrated Crossref & OpenAlex, engineered the verification & author identity matching engine, built a 5,153-pair ML dataset (with hard negative samples), designed PostgreSQL/Supabase + Google OAuth, and implemented Redis rate limiting & caching.',
+    stack: ['Python', 'FastAPI', 'Vue.js 3', 'PostgreSQL', 'Supabase', 'Redis', 'Crossref', 'OpenAlex'],
+    features: [
+      {
+        title: 'Crossref & OpenAlex Metadata Retrieval',
+        desc: 'Parses APA, IEEE, MLA, Chicago, Harvard, and Vancouver citations to retrieve and compare candidate scholarly works.',
+      },
+      {
+        title: 'Intelligent Verification & Author Identity Engine',
+        desc: 'Evaluates title similarity, author identity resolution, DOI matching, and metadata consistency trained on 5,153 pairs including hard negatives.',
+      },
+      {
+        title: 'Supabase Auth, History & Redis Rate Limiting',
+        desc: 'Supports email/password and Google OAuth authentication, verification history tracking, and Redis-backed quota management.',
+      },
+    ],
+  },
 };
 
 export default function SoftwareDetailPage({ projectId = 'unravel', onBackToProjects }) {
@@ -324,7 +364,7 @@ export default function SoftwareDetailPage({ projectId = 'unravel', onBackToProj
         </Button>
 
         <span className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-          Case Study · {project.index} / 08
+          Case Study · {project.index} / 09
         </span>
       </div>
 
